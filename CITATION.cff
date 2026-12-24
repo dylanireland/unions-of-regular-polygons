@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Perimeter and area of unions of regular polygons: two conjectures of Kiss and Vidnyanszky"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Kiss and Vidnyanszky conjectured that for coprime k and n a shifted (k,n)-setup, a union of k regular n-gons with
+  nearly the same center, has a larger ratio of perimeter to area than one n-gon if and only if k > 1 and k = 1 mod n.
+  This repository has a paper that proves the conjecture and answers two questions of the same authors, two programs that
+  check the statements, and a program for numerical experiments. Not peer reviewed. The programs are under the MIT License.
+  The paper and the text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - unions of regular polygons
+  - perimeter-to-area ratio
+  - unit squares
+  - discrete geometry

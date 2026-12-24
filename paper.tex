@@ -1,0 +1,527 @@
+% Perimeter and area of unions of regular polygons: two conjectures of Kiss and Vidnyanszky. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Perimeter and area of unions of regular polygons: two conjectures of Kiss and Vidnyanszky}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Perimeter and area of unions of regular polygons]{Perimeter and area of unions of regular polygons:\\ two conjectures of Kiss and Vidny\'anszky}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{51M25, 52A38, 52A40}
+\keywords{union of regular polygons, perimeter-to-area ratio, Keleti's question, unit squares, quadratic form}
+
+\begin{document}
+
+\begin{abstract}
+Keleti asked in 1998 whether the perimeter-to-area ratio of a finite union of unit squares can be larger than $4$, the
+ratio of one square. Kiss and Vidny\'anszky found such unions, also for equilateral triangles, and suggested a general
+construction. In a shifted setup $k$ regular $n$-gons have a common center, their vertices form a regular $kn$-gon, and
+then each of them is translated a little towards one of its vertices, where the chosen vertices form a regular $k$-gon. They
+conjectured that for coprime $k$ and $n$ a shifted setup has a larger ratio than one $n$-gon if and only if $k>1$ and
+$k\equiv1\pmod n$. We prove this with an exact formula: small translations of regular $n$-gons with a common center do not
+change the perimeter of their union, and they change its area by an explicit quadratic form. For all rotations of the $n$-gons
+the form takes negative values if and only if there are at least $\lfloor n/2\rfloor+2$ of them. This answers two questions of
+the same authors: $\lfloor n/2\rfloor+2$ regular $n$-gons are enough for a larger ratio, fewer than $n$ for all $n\ge5$, and the
+common center is never a local minimum of the ratio. Two $n$-gons are never enough.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Keleti's question}
+
+The perimeter of a union of polygons is the length of its boundary. Keleti \cite[Remark 14]{Keleti} proved in 1998 that the ratio of
+perimeter to area is bounded for all finite unions of unit squares, and asked whether it is always at most $4$, the ratio
+of one square. Gyenes \cite{GyenesThesis,Gyenes} improved the bound to about $5.55$. He proved the bound $4$ for squares with
+parallel sides, for squares with a common center, and for unions in which no point lies in the interior of three squares. But
+in general the answer is negative. Kiss and Vidny\'anszky \cite{KV} found five unit squares whose union has a larger ratio
+than one square, and four equilateral triangles whose union has a larger ratio than one triangle. They also described four
+squares and three triangles with this property, without proof. See also \cite{HMMS1,HMMS2}.
+
+\subsection{Setups}
+
+In this paper an \emph{$n$-gon} is a regular $n$-gon with side $1$, where $n\ge3$. Its inradius is $r=\frac12\cot(\pi/n)$, and its
+perimeter-to-area ratio is $2/r=4\tan(\pi/n)$. Let $k$ and $n$ be coprime. A \emph{basic $(k,n)$-setup} \cite{KV} consists of $k$ different
+$n$-gons with a common center $O$ whose vertices together form a regular $kn$-gon. All their sides have the distance $r$ from
+$O$. It follows that their union has the ratio $2/r$, like one $n$-gon. Now mark one vertex of each $n$-gon such that the
+marked vertices $A_1,\dots,A_k$ form a regular $k$-gon with center $O$ (for $k=2$ two opposite points), and translate the
+$n$-gon to which $A_i$ belongs by the vector $\eps\,\overrightarrow{OA_i}$. For small $\eps>0$ the result is called a
+\emph{shifted $(k,n)$-setup}, see Figure~\ref{fig:setup}. How small $\eps$ has to be is said in Section~\ref{sec:shifted}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=3.5]
+\fill[black!10] (0.577,0.000)--(0.394,0.106)--(0.500,0.289)--(0.289,0.289)--(0.289,0.500)--(0.106,0.394)--(0.000,0.577)--(-0.106,0.394)--(-0.289,0.500)--(-0.289,0.289)--(-0.500,0.289)--(-0.394,0.106)--(-0.577,0.000)--(-0.394,-0.106)--(-0.500,-0.289)--(-0.289,-0.289)--(-0.289,-0.500)--(-0.106,-0.394)--(0.000,-0.577)--(0.106,-0.394)--(0.289,-0.500)--(0.289,-0.289)--(0.500,-0.289)--(0.394,-0.106)--cycle;
+\draw[thin,black!55] (0.577,0.000)--(-0.289,0.500)--(-0.289,-0.500)--cycle;
+\draw[thin,black!55] (0.500,0.289)--(-0.500,0.289)--(0.000,-0.577)--cycle;
+\draw[thin,black!55] (0.289,0.500)--(-0.577,0.000)--(0.289,-0.500)--cycle;
+\draw[thin,black!55] (0.000,0.577)--(-0.500,-0.289)--(0.500,-0.289)--cycle;
+\draw[thick] (0.577,0.000)--(0.394,0.106)--(0.500,0.289)--(0.289,0.289)--(0.289,0.500)--(0.106,0.394)--(0.000,0.577)--(-0.106,0.394)--(-0.289,0.500)--(-0.289,0.289)--(-0.500,0.289)--(-0.394,0.106)--(-0.577,0.000)--(-0.394,-0.106)--(-0.500,-0.289)--(-0.289,-0.289)--(-0.289,-0.500)--(-0.106,-0.394)--(0.000,-0.577)--(0.106,-0.394)--(0.289,-0.500)--(0.289,-0.289)--(0.500,-0.289)--(0.394,-0.106)--cycle;
+\fill (0.577,0.000) circle (0.6pt);
+\node[right] at (0.577,0.000) {\small $A_1$};
+\fill (0.000,-0.577) circle (0.6pt);
+\node[below] at (0.000,-0.577) {\small $A_4$};
+\fill (-0.577,0.000) circle (0.6pt);
+\node[left] at (-0.577,0.000) {\small $A_3$};
+\fill (0.000,0.577) circle (0.6pt);
+\node[above] at (0.000,0.577) {\small $A_2$};
+\fill (0,0) circle (0.6pt);
+\node[below] at (0,0) {\small $O$};
+\end{tikzpicture}\quad
+\begin{tikzpicture}[scale=3.5]
+\fill[black!10] (0.632,0.000)--(0.432,0.116)--(0.500,0.234)--(0.234,0.234)--(0.234,0.500)--(0.116,0.432)--(0.000,0.632)--(-0.116,0.432)--(-0.234,0.500)--(-0.234,0.234)--(-0.500,0.234)--(-0.432,0.116)--(-0.632,0.000)--(-0.432,-0.116)--(-0.500,-0.234)--(-0.234,-0.234)--(-0.234,-0.500)--(-0.116,-0.432)--(0.000,-0.632)--(0.116,-0.432)--(0.234,-0.500)--(0.234,-0.234)--(0.500,-0.234)--(0.432,-0.116)--cycle;
+\draw[thin,black!55] (0.632,0.000)--(-0.234,0.500)--(-0.234,-0.500)--cycle;
+\draw[thin,black!55] (0.500,0.234)--(-0.500,0.234)--(0.000,-0.632)--cycle;
+\draw[thin,black!55] (0.234,0.500)--(-0.632,0.000)--(0.234,-0.500)--cycle;
+\draw[thin,black!55] (0.000,0.632)--(-0.500,-0.234)--(0.500,-0.234)--cycle;
+\draw[thick] (0.632,0.000)--(0.432,0.116)--(0.500,0.234)--(0.234,0.234)--(0.234,0.500)--(0.116,0.432)--(0.000,0.632)--(-0.116,0.432)--(-0.234,0.500)--(-0.234,0.234)--(-0.500,0.234)--(-0.432,0.116)--(-0.632,0.000)--(-0.432,-0.116)--(-0.500,-0.234)--(-0.234,-0.234)--(-0.234,-0.500)--(-0.116,-0.432)--(0.000,-0.632)--(0.116,-0.432)--(0.234,-0.500)--(0.234,-0.234)--(0.500,-0.234)--(0.432,-0.116)--cycle;
+\fill (0.632,0.000) circle (0.6pt);
+\node[right] at (0.632,0.000) {\small $A_1$};
+\fill (0.000,-0.632) circle (0.6pt);
+\node[below] at (0.000,-0.632) {\small $A_4$};
+\fill (-0.632,0.000) circle (0.6pt);
+\node[left] at (-0.632,0.000) {\small $A_3$};
+\fill (0.000,0.632) circle (0.6pt);
+\node[above] at (0.000,0.632) {\small $A_2$};
+\draw[->] (0,0)--(0.055,0.000);
+\draw[->] (0,0)--(0.000,-0.055);
+\draw[->] (0,0)--(-0.055,0.000);
+\draw[->] (0,0)--(0.000,0.055);
+\end{tikzpicture}\quad
+\begin{tikzpicture}[scale=2.3]
+\fill[black!10] (0.892,0.000)--(0.785,0.147)--(0.809,0.222)--(0.647,0.339)--(0.647,0.500)--(0.566,0.526)--(0.500,0.729)--(0.362,0.729)--(0.304,0.809)--(0.095,0.741)--(0.000,0.810)--(-0.095,0.741)--(-0.304,0.809)--(-0.362,0.729)--(-0.500,0.729)--(-0.566,0.526)--(-0.647,0.500)--(-0.647,0.339)--(-0.809,0.222)--(-0.785,0.147)--(-0.892,0.000)--(-0.785,-0.147)--(-0.809,-0.222)--(-0.647,-0.339)--(-0.647,-0.500)--(-0.566,-0.526)--(-0.500,-0.729)--(-0.362,-0.729)--(-0.304,-0.809)--(-0.095,-0.741)--(0.000,-0.810)--(0.095,-0.741)--(0.304,-0.809)--(0.362,-0.729)--(0.500,-0.729)--(0.566,-0.526)--(0.647,-0.500)--(0.647,-0.339)--(0.809,-0.222)--(0.785,-0.147)--cycle;
+\draw[thin,black!55] (0.892,0.000)--(0.304,0.809)--(-0.647,0.500)--(-0.647,-0.500)--(0.304,-0.809)--cycle;
+\draw[thin,black!55] (0.809,0.222)--(0.000,0.810)--(-0.809,0.222)--(-0.500,-0.729)--(0.500,-0.729)--cycle;
+\draw[thin,black!55] (0.647,0.500)--(-0.304,0.809)--(-0.892,0.000)--(-0.304,-0.809)--(0.647,-0.500)--cycle;
+\draw[thin,black!55] (0.500,0.729)--(-0.500,0.729)--(-0.809,-0.222)--(0.000,-0.810)--(0.809,-0.222)--cycle;
+\draw[thick] (0.892,0.000)--(0.785,0.147)--(0.809,0.222)--(0.647,0.339)--(0.647,0.500)--(0.566,0.526)--(0.500,0.729)--(0.362,0.729)--(0.304,0.809)--(0.095,0.741)--(0.000,0.810)--(-0.095,0.741)--(-0.304,0.809)--(-0.362,0.729)--(-0.500,0.729)--(-0.566,0.526)--(-0.647,0.500)--(-0.647,0.339)--(-0.809,0.222)--(-0.785,0.147)--(-0.892,0.000)--(-0.785,-0.147)--(-0.809,-0.222)--(-0.647,-0.339)--(-0.647,-0.500)--(-0.566,-0.526)--(-0.500,-0.729)--(-0.362,-0.729)--(-0.304,-0.809)--(-0.095,-0.741)--(0.000,-0.810)--(0.095,-0.741)--(0.304,-0.809)--(0.362,-0.729)--(0.500,-0.729)--(0.566,-0.526)--(0.647,-0.500)--(0.647,-0.339)--(0.809,-0.222)--(0.785,-0.147)--cycle;
+\fill (0,0) circle (0.6pt);
+\end{tikzpicture}
+\caption{Left and middle: the basic $(4,3)$-setup and a shifted one. The arrows show the translations, by the distance
+$0.055$. The ratio grows from $4\sqrt3=6.928$ to $7.104$. Right: four pentagons with a larger ratio than one pentagon. Their centers
+have the distance $0.041$ from the dot, see Table~\ref{tab:examples}.}\label{fig:setup}
+\end{figure}
+
+\begin{conjecture}[Kiss and Vidny\'anszky {\cite[Conjecture 4.1]{KV}}]\label{conj:one}
+The perimeter-to-area ratio of a shifted $(n+1,n)$-setup is greater than the ratio in the case of a single regular $n$-gon
+with unit side length.
+\end{conjecture}
+
+\begin{conjecture}[Kiss and Vidny\'anszky {\cite[Conjecture 4.2]{KV}}]\label{conj:two}
+Let $k$ and $n$ be coprime natural numbers. Then the perimeter-to-area ratio of a shifted $(k,n)$-setup is greater than the
+ratio in the case of a single regular $n$-gon with unit side length if and only if $k>1$ and $k\equiv1\pmod n$.
+\end{conjecture}
+
+Two questions in \cite{KV} are related to this. Question 4.4 asks for the least number of $n$-gons whose union has a larger ratio
+than one $n$-gon: \emph{Is it equal to $n$?} For Question 4.5 let $f_{k,n}(C_1,\dots,C_k,\varrho_1,\dots,\varrho_k)$ be the ratio
+of the union of the $n$-gons with the centers $C_i$ and the rotations $\varrho_i$, and let $p_0$ be the point that belongs to a
+basic $(k,n)$-setup. \emph{What are the derivatives of $f_{k,n}$ at the point $p_0$? Is this point a local minimum of $f_{k,n}$? Or does
+there exist a neighbourhood of $p_0$ where almost all points form an example with greater perimeter-to-area ratio than the basic
+setup?}
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:main}
+Let $k\ge2$ and $n\ge3$ be coprime. A shifted $(k,n)$-setup has the same perimeter as the basic $(k,n)$-setup. Its
+perimeter-to-area ratio is larger than $4\tan(\pi/n)$ if $k\equiv1\pmod n$, and smaller than $4\tan(\pi/n)$ otherwise.
+\end{theorem}
+
+For $k=1$ a shifted setup is one $n$-gon. So both conjectures are true. The proof uses an exact formula for the area
+(Proposition~\ref{prop:formula}). It holds for all rotations, and it shows how many $n$-gons are needed if their centers are close
+together.
+
+\begin{theorem}\label{thm:stars}
+Let $P_0,\dots,P_{k-1}$ be $k\ge2$ different $n$-gons with a common center.
+\begin{enumerate}
+\item[(a)] If $k\le\lfloor n/2\rfloor+1$, then for all sufficiently short vectors $t_0,\dots,t_{k-1}$ the union of
+$P_0+t_0,\dots,P_{k-1}+t_{k-1}$ has a ratio of at most $4\tan(\pi/n)$.
+\item[(b)] If $k\ge\lfloor n/2\rfloor+2$, then there are arbitrarily short vectors $t_0,\dots,t_{k-1}$ for which this ratio
+is larger than $4\tan(\pi/n)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:two}
+The union of two $n$-gons never has a larger ratio than one $n$-gon.
+\end{theorem}
+
+For squares Theorem~\ref{thm:two} is due to Gyenes. Let $m(n)$ be the least number in Question 4.4. Theorems~\ref{thm:stars}
+and~\ref{thm:two} give $3\le m(n)\le\lfloor n/2\rfloor+2$. So $m(3)=3$ and $m(4)\in\{3,4\}$, but $m(n)<n$ for all $n\ge5$. For example,
+four pentagons are enough, see Figure~\ref{fig:setup}, and so are five hexagons.
+
+\begin{theorem}\label{thm:point}
+Let $k\ge2$ and $n\ge3$ be coprime. All first derivatives of $f_{k,n}$ vanish at $p_0$, and so do all second derivatives in which a
+rotation occurs. The second derivatives with respect to the centers are given by the quadratic form in \eqref{eq:taylor}. The point
+$p_0$ is a local maximum of $f_{k,n}$ if $k\le\lfloor n/2\rfloor+1$. Otherwise there are larger and smaller values of $f_{k,n}$ in every
+neighborhood of $p_0$. The point $p_0$ is never a local minimum, and in no neighborhood of $p_0$ almost all points have a larger ratio.
+\end{theorem}
+
+The idea is this. Small translations do not change the order of the sides along the boundary of the union, and by the $n$-fold
+symmetry most terms of the area cancel. What remains is a sum over $k$ neighboring reentrant corners of the boundary. It is the least
+value of $\int(|u'|^2-|u|^2)$ for certain functions $u$ on an interval of length $2\pi(k-1)/n$, and it can be negative if and only if
+this length is larger than $\pi$.
+
+\section{The boundary of the union}\label{sec:boundary}
+
+From now on $n\ge3$ is fixed. Let $T=2\pi/n$, and let $r=1/(2\tan(T/2))$ and $R=1/(2\sin(T/2))$ be the inradius and the
+circumradius of an $n$-gon. Points and vectors are complex numbers, and polygons are run through counterclockwise.
+
+Let $k\ge2$, and let $P_0,\dots,P_{k-1}$ be different $n$-gons with center $0$. We number them such that $P_j$ has a vertex
+in the direction $\beta_j$, where $\beta_0<\beta_1<\dots<\beta_{k-1}<\beta_0+T$. The indices may run through all integers: we put
+$P_{j+k}=P_j$ and $\beta_{j+k}=\beta_j+T$. Then $V_j=Re^{i\beta_j}$ is a vertex of $P_j$ for all $j$, and with $N=kn$ the vertices of all
+$n$-gons are $V_0,\dots,V_{N-1}$ in counterclockwise order. Let $\varphi_j=T-(\beta_{j+1}-\beta_j)$. Then $0<\varphi_j<T$ and
+$\varphi_{j+k}=\varphi_j$, and $\varphi_0+\dots+\varphi_{k-1}=(k-1)T$. In a basic setup all $\varphi_j$ are equal to $(k-1)T/k$. Let $a_j$
+be the side of $P_j$ that starts at $V_j$, and $b_j$ the side of $P_j$ that ends at $V_j$. Their outer normals have the directions
+$\beta_j+T/2$ and $\beta_j-T/2$. For $t=(t_0,\dots,t_{k-1})\in\CC^k$ we put $t_{j+k}=t_j$, and $U(t)$ is the union of
+$P_0+t_0,\dots,P_{k-1}+t_{k-1}$.
+
+\begin{lemma}\label{lem:boundary}
+The boundary of $U(0)$ is the closed polygon $V_0I_0V_1I_1\cdots V_{N-1}I_{N-1}$, where $I_j$ is the common point of $a_j$ and
+$b_{j+1}$. For all sufficiently small $t$ the boundary of $U(t)$ is the closed polygon $V_0(t)I_0(t)\cdots V_{N-1}(t)I_{N-1}(t)$,
+where $V_j(t)=V_j+t_j$ and $I_j(t)$ is the common point of $a_j+t_j$ and $b_{j+1}+t_{j+1}$.
+\end{lemma}
+
+\begin{proof}
+Consider the ray from $0$ in a direction $\omega$ with $\beta_j<\omega<\beta_{j+1}$. The $n$-gons are the $P_m$ with
+$j-k<m\le j$. For these $m$ let $x_m=\omega-\beta_m$. Then $0<x_m<T$, because $\beta_m+T=\beta_{m+k}\ge\beta_{j+1}$. So
+the ray leaves $P_m$ through the side $a_m$, at the distance $r/\cos(x_m-T/2)$ from $0$. This distance grows with $|x_m-T/2|$.
+Since $x_m$ decreases if $m$ increases, the largest distance belongs to $m=j$ or to $m=j-k+1$, and all other
+distances are strictly smaller. We have $a_{j-k+1}=b_{j+1}$ and $x_j+x_{j-k+1}=2\omega-\beta_j-\beta_{j+1}+T$. So $a_j$ is farther
+away if $\omega<(\beta_j+\beta_{j+1})/2$, and $b_{j+1}$ is farther away if $\omega>(\beta_j+\beta_{j+1})/2$. In the direction
+$\beta_j$ the point $V_j$ has the distance $R$, and the other $n$-gons end at a smaller distance. This proves the first statement.
+
+If $t$ is small, all $P_j+t_j$ contain a disk around $0$, and the distance at which the ray in the direction $\omega$ leaves
+$P_j+t_j$ depends continuously on $t$, uniformly in $\omega$. By the first part, only $P_j$ reaches the boundary of $U(0)$
+near $V_j$, only $P_j$ and $P_{j+1}$ do so near $I_j$, where two of their sides cross, and in between the largest distance belongs
+to one side of one $n$-gon only. For small $t$ this stays true.
+\end{proof}
+
+We say that $t$ \emph{keeps the pattern} if the boundary of $U(t)$ is the closed polygon described in the lemma, with $2N$
+edges of positive length.
+
+\section{The formula}\label{sec:formula}
+
+\begin{proposition}\label{prop:formula}
+If $t$ keeps the pattern, then $\per U(t)=\per U(0)$ and $\area U(t)=\area U(0)+Q(t)$ with
+\begin{equation}\label{eq:Q}
+  Q(t)=\frac n4\sum_{j=0}^{k-1}\Bigl((|t_j|^2+|t_{j+1}|^2)\cot\varphi_j
+  -\frac2{\sin\varphi_j}\re\bigl(\overline{t_j}\,t_{j+1}e^{i\varphi_j}\bigr)\Bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Consider a closed polygon. Let $v_m$ be the outer unit normal of its edge number $m$, let
+$\{z:\re(z\overline{v_m})=h_m\}$ be the line that contains this edge, and let $\alpha_m\in(-\pi,\pi)$ be the angle from $v_m$ to
+$v_{m+1}$, where $\alpha_m\ne0$. The edge has the direction $iv_m$, and its line meets the next one in the point
+$v_m\bigl(h_m+i(h_{m+1}-h_m\cos\alpha_m)/\sin\alpha_m\bigr)$. So the edge has the length
+\[
+  l_m=\frac{h_{m+1}-h_m\cos\alpha_m}{\sin\alpha_m}+\frac{h_{m-1}-h_m\cos\alpha_{m-1}}{\sin\alpha_{m-1}} .
+\]
+Since $(1-\cos\alpha)/\sin\alpha=\tan(\alpha/2)$, the perimeter of the polygon and twice its area are
+\begin{align}
+  \sum_ml_m&=\sum_mh_mc_m\quad\text{with}\quad c_m=\tan\frac{\alpha_m}2+\tan\frac{\alpha_{m-1}}2,\label{eq:per}\\
+  \sum_mh_ml_m&=\sum_m\frac{2h_mh_{m+1}-(h_m^2+h_{m+1}^2)\cos\alpha_m}{\sin\alpha_m} .\label{eq:area}
+\end{align}
+
+Now take the boundary of $U(t)$. At $V_j(t)$ the normal turns from the direction $\beta_j-T/2$ to $\beta_j+T/2$, so the angle is
+$T$. At $I_j(t)$ it turns from $\beta_j+T/2$ to $\beta_{j+1}-T/2$, so the angle is $-\varphi_j$. We have $h_m=r+s_m$ with
+$s_m=\re(t_j\overline{v_m})$ if the edge lies on $P_j+t_j$. Consider the edges on $a_j+t_j$ for all $j$ in one residue class
+modulo $k$. They belong to one $n$-gon, they have the same $c_m=\tan(T/2)-\tan(\varphi_j/2)$, and their normals are $n$ equally spaced
+directions. So the sum of their $s_m$ is $0$. The same holds for the edges on $b_j+t_j$, where $c_m=\tan(T/2)-\tan(\varphi_{j-1}/2)$.
+Hence $\sum_ms_mc_m=0$, and $\per U(t)=\sum_m(r+s_m)c_m=\sum_mrc_m$ does not depend on $t$.
+
+The sum \eqref{eq:area} is a quadratic form in the numbers $h_m$. If all $h_m$ are equal to $r$, then $l_m=rc_m$. So with
+$h_m=r+s_m$ the mixed terms add up to $2\sum_ms_mrc_m=0$, and $2\area U(t)-2\area U(0)$ is the sum
+\eqref{eq:area} with $s_m$ in place of $h_m$. We go through its terms, one for each corner.
+
+\emph{The corner $V_j(t)$.} Let $t_j=|t_j|e^{iy}$ and $x=y-\beta_j$. Then $s_m=|t_j|\cos(x+T/2)$ and $s_{m+1}=|t_j|\cos(x-T/2)$, so
+$2s_ms_{m+1}=|t_j|^2(\cos2x+\cos T)$ and $s_m^2+s_{m+1}^2=|t_j|^2(1+\cos2x\cos T)$, and the term is $|t_j|^2\sin T\cos2x$. For the $n$
+vertices of one $n$-gon the angle $x$ runs through $n$ values with the difference $T$. Since $n\ge3$, the sum of $\cos2x$ over
+these values is $0$.
+
+\emph{The corner $I_j(t)$.} Let $b=\beta_j+T/2$. Then $s_m=\re(t_je^{-ib})$, $s_{m+1}=\re(t_{j+1}e^{-i(b-\varphi_j)})$, and the
+term is $\bigl((s_m^2+s_{m+1}^2)\cos\varphi_j-2s_ms_{m+1}\bigr)/\sin\varphi_j$. If $j$ runs through a residue class modulo $k$, then $b$
+runs through $n$ values with the difference $T$. As before, the sum of $s_m^2$ is $\frac n2|t_j|^2$, the sum of $s_{m+1}^2$ is
+$\frac n2|t_{j+1}|^2$, and the sum of $2s_ms_{m+1}$ is $n\re(\overline{t_j}\,t_{j+1}e^{i\varphi_j})$. So all corners together give $2Q(t)$.
+\end{proof}
+
+For $t=0$ the proof shows $2\area U(0)=r\per U(0)$. So if $t$ keeps the pattern, the ratio of $U(t)$ is
+\begin{equation}\label{eq:ratio}
+  \frac{\per U(0)}{\area U(0)+Q(t)}=\frac2r\cdot\frac1{1+Q(t)/\area U(0)} ,
+\end{equation}
+and it is larger than $2/r$ if and only if $Q(t)<0$.
+
+\section{Shifted setups}\label{sec:shifted}
+
+In \cite{KV} the number $\eps$ of a shifted setup has to be so small that the $k$ translations, carried out one after the
+other, are pattern preserving. This means that at every moment no vertex of one $n$-gon lies on a side of another one, and that
+the boundary is a simple closed polygon whose vertices lie on the same $n$-gons as at the beginning. The order of the sides
+along the boundary can change only at a moment when a vertex lies on a side of another $n$-gon or when three $n$-gons meet
+in a vertex of the boundary. So the translations of every shifted setup keep the pattern in the sense of
+Section~\ref{sec:boundary}, and Proposition~\ref{prop:formula} applies.
+
+\begin{proposition}\label{prop:shifted}
+Let $k\ge2$ and $n\ge3$ be coprime, let $F=2\pi(k-1)/(kn)$, and let $w\in\{1,\dots,k-1\}$ with $nw\equiv1\pmod k$. If the $n$-gons
+of a basic $(k,n)$-setup are translated by the distance $\delta=\eps R$ to a shifted $(k,n)$-setup, the area of the
+union changes by
+\begin{equation}\label{eq:shifted}
+  \frac{kn\,\delta^2}{\sin F}\,\sin\frac{\pi w}k\,\sin\Bigl(F+\frac{\pi w}k\Bigr).
+\end{equation}
+This number is negative if $k\equiv1\pmod n$, and then it is equal to $-\frac12kn\,\delta^2\tan(F/2)$. Otherwise it is positive.
+\end{proposition}
+
+\begin{proof}
+For a basic setup we can take $\beta_j=2\pi j/N$. All $\varphi_j$ are equal to $F$. The marked vertices form a regular $k$-gon, so
+they are the $V_j$ with $j$ in one residue class modulo $n$. Let $V_a$ be the marked vertex of $P_j$ and $V_b$ the marked vertex of
+$P_{j+1}$. Then $b-a\equiv1\pmod k$ and $b-a$ is a multiple of $n$. So $b-a\equiv nw\pmod N$, and $V_b=V_ae^{2\pi iw/k}$. We
+have $t_j=\eps V_a$ and $t_{j+1}=\eps V_b$, hence $|t_j|=|t_{j+1}|=\delta$ and $\overline{t_j}\,t_{j+1}=\delta^2e^{2\pi iw/k}$ for all $j$. By
+\eqref{eq:Q} the area changes by
+\[
+  Q(t)=\frac{kn\,\delta^2}{2\sin F}\Bigl(\cos F-\cos\Bigl(F+\frac{2\pi w}k\Bigr)\Bigr),
+\]
+and this is \eqref{eq:shifted}. Here $\sin F>0$, $\sin(\pi w/k)>0$ and $0<F+\pi w/k<2\pi$. So $Q(t)<0$ if and only if
+$F+\pi w/k>\pi$. With $v=k-w\in\{1,\dots,k-1\}$ this means $F>\pi v/k$, that is $nv<2k-2$. Since $nv\equiv-1\pmod k$ and
+$nv>0$, we have $nv=qk-1$ with an integer $q\ge1$. For $q=1$ the inequality holds, because $k\ge2$. For $q\ge2$ we have
+$nv\ge2k-1$, so that $F+\pi w/k<\pi$ and $Q(t)>0$. If $q=1$, then $n$ divides $k-1$. Conversely, if $n$ divides $k-1$, then
+$(k-1)/n$ is the only number $v\in\{1,\dots,k-1\}$ with $nv\equiv-1\pmod k$, and $q=1$. In this case
+$\pi w/k=\pi-\pi v/k=\pi-F/2$, and \eqref{eq:shifted} is $-kn\,\delta^2\sin^2(F/2)/\sin F$.
+\end{proof}
+
+Theorem~\ref{thm:main} follows from Propositions~\ref{prop:formula} and~\ref{prop:shifted} and \eqref{eq:ratio}.
+
+\section{The sign of the form}\label{sec:sign}
+
+\begin{lemma}\label{lem:sturm}
+Let $0<\varphi<\pi$ and $a,b\in\CC$. For all continuous, piecewise smooth functions $u:[0,\varphi]\to\CC$ with $u(0)=a$ and
+$u(\varphi)=b$ we have
+\[
+  \int_0^\varphi\bigl(|u'|^2-|u|^2\bigr)\,dx\ \ge\ (|a|^2+|b|^2)\cot\varphi-\frac2{\sin\varphi}\re(\overline ab),
+\]
+with equality for $u_0(x)=(a\sin(\varphi-x)+b\sin x)/\sin\varphi$.
+\end{lemma}
+
+\begin{proof}
+Since $u_0''=-u_0$, integration by parts gives
+$\int_0^\varphi(|u_0'|^2-|u_0|^2)\,dx=\re\bigl(\overline b\,u_0'(\varphi)-\overline a\,u_0'(0)\bigr)$, and this is the right side. Let
+$u=u_0+w$. Then $w(0)=w(\varphi)=0$, and for the same reason the mixed terms $2\re\int_0^\varphi(u_0'\overline{w'}-u_0\overline w)\,dx$
+vanish. Finally $\int_0^\varphi|w'|^2\,dx\ge(\pi/\varphi)^2\int_0^\varphi|w|^2\,dx$ by Wirtinger's inequality, and $\pi/\varphi>1$.
+\end{proof}
+
+\begin{proposition}\label{prop:sign}
+Let $L=(k-1)T=2\pi(k-1)/n$.
+\begin{enumerate}
+\item[(a)] If $L\le\pi$, then $Q(t)\ge0$ for all $t\in\CC^k$.
+\item[(b)] If $L>\pi$, then $Q(t)\le-\pi n(1-\pi/L)\,\delta^2$ for $t_j=\delta e^{-2\pi i\theta_j/L}$, where
+$\theta_j=\varphi_0+\dots+\varphi_{j-1}$ for $0\le j<k$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\theta_k=\varphi_0+\dots+\varphi_{k-1}=L$, and let $t\in\CC^k$ be given. We put $z_j=e^{i\theta_j}t_j$ for $0\le j\le k$. Then
+$|z_j|=|t_j|$ and $\overline{z_j}z_{j+1}=\overline{t_j}\,t_{j+1}e^{i\varphi_j}$. By Lemma~\ref{lem:sturm}, applied to the intervals
+$[\theta_j,\theta_{j+1}]$, the number $\frac4nQ(t)$ is the minimum of $E(u)=\int_0^L(|u'|^2-|u|^2)\,dx$ over all continuous,
+piecewise smooth functions $u$ on $[0,L]$ with $u(\theta_j)=z_j$ for $0\le j\le k$. Since $t_k=t_0$, all these functions satisfy
+$u(L)=e^{iL}u(0)$. So $g(x)=e^{-ix}u(x)$ has the same value at $0$ and at $L$. With its Fourier series
+$g(x)=\sum_{m\in\ZZ}g_me^{2\pi imx/L}$ we obtain
+\begin{equation}\label{eq:fourier}
+  E(u)=L\sum_{m\in\ZZ}\Bigl(\Bigl(1+\frac{2\pi m}L\Bigr)^2-1\Bigr)|g_m|^2=4\pi\sum_{m\in\ZZ}m\Bigl(1+\frac{\pi m}L\Bigr)|g_m|^2 .
+\end{equation}
+If $L\le\pi$, then $1+\pi m/L\le0$ for all $m\le-1$, so no term is negative. This proves (a). For (b) we take
+$u(x)=\delta e^{ix}e^{-2\pi ix/L}$. This function belongs to the vectors $t_j$ in (b), and $E(u)=-4\pi(1-\pi/L)\,\delta^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stars}]
+We may assume that the common center is $0$. The condition $L\le\pi$ means $k-1\le n/2$, that is $k\le\lfloor n/2\rfloor+1$. By
+Lemma~\ref{lem:boundary} all small $t$ keep the pattern, and by \eqref{eq:ratio} the ratio of $U(t)$ is larger than $2/r$ if and
+only if $Q(t)<0$. So both parts follow from Proposition~\ref{prop:sign}.
+\end{proof}
+
+\begin{remark}\label{rem:index}
+The form $E$ is positive on the functions that vanish at all $\theta_j$, and these are orthogonal, with respect to $E$, to the
+minimal functions. So $Q$ and $E$ have the same number of negative eigenvalues. By \eqref{eq:fourier} this is the number of integers
+$m$ with $-L/\pi<m<0$. As a real quadratic form in $2k$ variables, $Q$ has therefore $2(\lceil2(k-1)/n\rceil-1)$ negative eigenvalues.
+\end{remark}
+
+\section{The ratio near a basic setup}\label{sec:point}
+
+\begin{proof}[Proof of Theorem~\ref{thm:point}]
+We number the $n$-gons of the basic setup as in Section~\ref{sec:boundary}, so that the $n$-gon with the center $C_j$ is $P_j+C_j$ for
+$0\le j<k$. If the rotations are close to those of the basic setup, the $n$-gons with these rotations and the center $0$
+are still different, they have the same cyclic order, and the bound for $t$ in Lemma~\ref{lem:boundary} can be chosen the same for all
+these rotations. So near $p_0$ the function $f_{k,n}$ is given by \eqref{eq:ratio} with $t=(C_0,\dots,C_{k-1})$, where $\area U(0)$
+and the coefficients of $Q$ are smooth functions of the rotations. For $C=0$ the value is $2/r$ for all rotations. Since $Q$ is
+quadratic in $C$, the first derivatives vanish at $p_0$, and so do the second derivatives in which a rotation occurs. For the
+rotations of the basic setup
+\begin{equation}\label{eq:taylor}
+  f_{k,n}=\frac2r-\frac2{ra}\,Q(C)+O(|C|^4),\qquad a=knr^2\Bigl(\tan\frac\pi n-\tan\frac F2\Bigr),\quad F=\frac{2\pi(k-1)}{kn},
+\end{equation}
+where $a$ is the area of the union of the basic setup and $Q$ is the form \eqref{eq:Q} with $\varphi_j=F$ for all $j$.
+
+If $k\le\lfloor n/2\rfloor+1$, then $Q\ge0$ for all rotations near those of the basic setup, by Proposition~\ref{prop:sign}, and
+$f_{k,n}\le2/r$ near $p_0$. If $k\ge\lfloor n/2\rfloor+2$, there are arbitrarily small $C$ with $Q(C)<0$. For all $k\ge2$ there are
+also arbitrarily small $C$ with $Q(C)>0$: if $C_j=\delta e^{2\pi ij/k}$, then
+\[
+  Q(C)=\frac{kn\,\delta^2}{\sin F}\,\sin\frac\pi k\,\sin\Bigl(F+\frac\pi k\Bigr),\qquad
+  F+\frac\pi k=\frac\pi k\Bigl(\frac{2(k-1)}n+1\Bigr)\le\frac\pi k\cdot\frac{2k+1}3<\pi .
+\]
+So $f_{k,n}<f_{k,n}(p_0)$ in an open set that contains points arbitrarily close to $p_0$. This proves the last statement.
+\end{proof}
+
+\section{Two polygons are not enough}\label{sec:two}
+
+\begin{lemma}\label{lem:intersection}
+Let $P$ and $P'$ be $n$-gons such that $K=P\cap P'$ has interior points. Then $\per K\ge(2/r)\area K$.
+\end{lemma}
+
+\begin{proof}
+We may assume that $P$ has the center $0$. Let $P'=P'_0+c$, where $P'_0$ has the center $0$, and let $K_0=P\cap P'_0$. The rotation
+$\sigma$ by the angle $T$ about $0$ maps $P$ and $P'_0$ to themselves. So $\sigma^jK=P\cap(P'_0+\sigma^jc)$ for all $j$. Since
+$P$ and $P'_0$ are convex and $\sum_{j=0}^{n-1}\sigma^jc=0$, it follows that
+\[
+  \frac1n\bigl(K+\sigma K+\dots+\sigma^{n-1}K\bigr)\subseteq P\cap P'_0=K_0 .
+\]
+By the Brunn-Minkowski inequality \cite[Section 7.1]{Schneider} the square root of the area of the left side is at least the
+mean of the numbers $(\area\sigma^jK)^{1/2}$. Hence $\area K_0\ge\area K$. Every side of $K$ lies on a side of $P$ or of $P'$. So its
+outer normal is an outer normal of $P$ or of $P'_0$, and in this direction the support function of $K_0$ has the value $r$,
+because $K_0$ contains the disk with radius $r$ around $0$. Hence the mixed area of $K_0$ and $K$ is $\frac r2\per K$, and
+Minkowski's inequality \cite[Section 7.2]{Schneider} gives
+$\bigl(\frac r2\per K\bigr)^2\ge\area K_0\cdot\area K\ge(\area K)^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+Let $P$ and $P'$ be two $n$-gons. If $P\cap P'$ has no interior points, then $\per(P\cup P')\le2\per P$ and $\area(P\cup P')=2\area P$.
+Otherwise let $K=P\cap P'$. Two sides of $P$ and $P'$ that overlap in a segment have the same outer normal, because
+$K$ has interior points. So the boundaries of $P\cup P'$ and of $K$ have together the same length as those of $P$ and of $P'$. This
+gives $\per(P\cup P')=2\per P-\per K$, and $\area(P\cup P')=2\area P-\area K$ is clear. Since $\per P=(2/r)\area P$, the
+claim follows from Lemma~\ref{lem:intersection}.
+\end{proof}
+
+For squares Gyenes \cite[Corollary 7.2]{GyenesThesis} proved the lemma in another way, with the central symmetry. From it he
+derived the bound for unions in which no point lies in the interior of three squares \cite[Theorem 7.1]{GyenesThesis}. With
+Lemma~\ref{lem:intersection} his argument works for all $n$.
+
+\section{Examples}\label{sec:examples}
+
+Let $k=\lfloor n/2\rfloor+2$, let $P_j$ be the $n$-gon with the center $0$ and a vertex in the direction $2\pi j/(kn)$ for
+$0\le j<k$, and let $U_d$ be the union of the $P_j+d\,e^{-2\pi ij/k}$. These are the translations of Proposition~\ref{prop:sign}(b). In
+Table~\ref{tab:examples} the distance $d$ is nearly as large as possible with this pattern. Slightly larger ratios are possible: the file
+\file{examples.json} contains unions found by a numerical search, among them three triangles with the ratio $6.9949$ and four
+squares with the ratio $4.0377$. The three triangles and the four squares in \cite[Section 3]{KV} have about $6.97$ and $4.02$.
+
+\begin{table}[ht]
+\centering
+\caption{Unions of $k=\lfloor n/2\rfloor+2$ polygons with a larger ratio than one of them.}\label{tab:examples}
+\begin{tabular}{rrccc}
+\toprule
+$n$ & $k$ & ratio of one $n$-gon & distance $d$ & ratio of $U_d$\\
+\midrule
+3 & 3 & 6.92820 & 0.042 & 6.97796\\
+4 & 4 & 4.00000 & 0.048 & 4.03281\\
+5 & 4 & 2.90617 & 0.041 & 2.91268\\
+6 & 5 & 2.30940 & 0.039 & 2.31525\\
+7 & 5 & 1.92630 & 0.034 & 1.92786\\
+8 & 6 & 1.65685 & 0.033 & 1.65863\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Programs}\label{sec:programs}
+
+Three programs accompany this paper as ancillary files. The proofs do not use them. The program \file{verify.py} builds the polygons
+from the definitions, with $50$ digits, and walks around the boundary of their union. It checks Theorem~\ref{thm:main} and
+Proposition~\ref{prop:shifted} for all coprime $k\le13$ and $n\le8$, Proposition~\ref{prop:formula} and Remark~\ref{rem:index} for
+random rotations, and Table~\ref{tab:examples}. The program \file{second\_check.py} shares no code with it. It takes away from every side
+of every polygon the parts inside the other polygons, and checks the same and Lemmas~\ref{lem:sturm} and~\ref{lem:intersection}. Both
+are written in Python and need less than a minute. The program \file{search.c} makes the experiments of the next section.
+
+\section{Open questions}\label{sec:open}
+
+Is $m(n)=\lfloor n/2\rfloor+2$ for all $n$? The first open case is $n=4$: can the union of three unit squares have a larger ratio than
+one square? Numerical experiments speak against this. We started from $k$ polygons with random centers and rotations and changed them
+step by step as long as the ratio of the union grew, $2000$ times for each of the following pairs. For $n=3,\dots,7$ and
+$k=\lfloor n/2\rfloor+2$ more than $80\%$ of these runs ended with a larger ratio than that of one $n$-gon. For $n=4,\dots,7$ and
+$3\le k\le\lfloor n/2\rfloor+1$ none of them did.
+
+The experiments suggest more. For a union $U$ of $n$-gons let $\Phi(U)=r\per U-2\area U$, so that $U$ has a larger ratio than one
+$n$-gon if and only if $\Phi(U)>0$. If $t$ keeps the pattern, then $\Phi(U(t))=-2Q(t)$. For $k\le\lfloor n/2\rfloor+2$ and all $t$, large or
+small, we always found
+\begin{equation}\label{eq:guess}
+  \Phi(U(t))\le\max(0,-2Q(t)) .
+\end{equation}
+This was tested for $(n,k)=(8,5)$ and for $3\le n\le7$, $3\le k\le\lfloor n/2\rfloor+2$, with $5000$ random choices of the rotations and of $t$
+for each pair and $600$ multiples of each $t$. If \eqref{eq:guess} is true for all $k\le\lfloor n/2\rfloor+1$, then
+$m(n)=\lfloor n/2\rfloor+2$, because the case of equal rotations follows by a limit. For larger $k$ the inequality is false in
+general, since one can add a distant $n$-gon to a union with a larger ratio.
+
+There is also a geometric form of the question. If the centers $c_i$ of the $n$-gons of a union $H$ are replaced by $\lambda c_i$, a side
+with the outer normal $v$, which has the distance $r+\re(c_i\overline v)$ from $0$, moves with the speed $\re(c_i\overline v)$. So if no two
+sides overlap, the area of the union has the derivative $2\area H-r\per H$ at $\lambda=1$, and $H$ has a larger ratio than one $n$-gon if
+and only if the area decreases when the $n$-gons move apart in this way. For disks this is impossible, see \cite{BC}.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{BC}
+K. Bezdek and R. Connelly, Pushing disks apart - the Kneser-Poulsen conjecture in the plane, \emph{J. Reine Angew. Math.}
+\textbf{553} (2002), 221-236. \href{https://arxiv.org/abs/math/0108098}{arXiv:math/0108098}.
+
+\bibitem{GyenesThesis}
+Z. Gyenes, \emph{The ratio of the surface-area and volume of finite union of copies of a fixed set in $\mathbb R^n$}, M.Sc. thesis,
+E\"otv\"os Lor\'and University, Budapest, 2005. \url{http://www.cs.elte.hu/~dom/z.pdf}.
+
+\bibitem{Gyenes}
+Z. Gyenes, The ratio of the perimeter and the area of unions of copies of a fixed set, \emph{Discrete Comput. Geom.}
+\textbf{45} (2011), 400-409. \href{https://doi.org/10.1007/s00454-010-9321-9}{doi:10.1007/s00454-010-9321-9}.
+
+\bibitem{HMMS1}
+P. D. Humke, C. Marcott, B. Mellem, and C. Stiegler, Bounded - yes, but 4?, preprint, 2015.
+\href{https://arxiv.org/abs/1507.08536}{arXiv:1507.08536}.
+
+\bibitem{HMMS2}
+P. D. Humke, C. Marcott, B. Mellem, and C. Stiegler, Differentiation properties of the perimeter-to-area ratio for finitely
+many overlapped unit squares, \emph{Involve} \textbf{8} (2015), 875-891.
+\href{https://doi.org/10.2140/involve.2015.8.875}{doi:10.2140/involve.2015.8.875}.
+
+\bibitem{Keleti}
+T. Keleti, A covering property of some classes of sets in $\mathbb R^2$, \emph{Acta Univ. Carolin. Math. Phys.} \textbf{39}
+(1998), no. 1-2, 111-118. \url{https://dml.cz/handle/10338.dmlcz/702048}.
+
+\bibitem{KV}
+V. Kiss and Z. Vidny\'anszky, Unions of regular polygons with large perimeter-to-area ratio, \emph{Discrete Comput. Geom.}
+\textbf{53} (2015), 878-889. \href{https://arxiv.org/abs/1402.5452}{arXiv:1402.5452}.
+
+\bibitem{Schneider}
+R. Schneider, \emph{Convex bodies: the Brunn-Minkowski theory}, second expanded edition, Encyclopedia of Mathematics and its
+Applications 151, Cambridge University Press, Cambridge, 2014.
+
+\end{thebibliography}
+
+\end{document}
