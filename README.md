@@ -55,7 +55,7 @@ compares the results with the statements of the paper.
     python3 second_check.py
 
 This takes a few seconds. It shares no code with the first program and measures the union in another way. It also measures
-the unions in [examples.json](examples.json). Both programs run on GitHub after every change.
+the unions in [examples.json](examples.json).
 
 The programs only cover small cases. That the statements hold for all n and k rests on the proofs, which do not use them.
 
