@@ -180,6 +180,9 @@ $p_0$ is a local maximum of $f_{k,n}$ if $k\le\lfloor n/2\rfloor+1$. Otherwise t
 neighborhood of $p_0$. The point $p_0$ is never a local minimum, and in no neighborhood of $p_0$ almost all points have a larger ratio.
 \end{theorem}
 
+A second proof of both conjectures was put on GitHub by Stone \cite{Stone} on 26 December 2026, one day after the first version
+of this paper was made public. It also contains the bound $m(n)\le\lfloor n/2\rfloor+2$ and an answer to Question 4.5.
+
 The idea is this. Small translations do not change the order of the sides along the boundary of the union, and by the $n$-fold
 symmetry most terms of the area cancel. What remains is a sum over $k$ neighboring reentrant corners of the boundary. It is the least
 value of $\int(|u'|^2-|u|^2)$ for certain functions $u$ on an interval of length $2\pi(k-1)/n$, and it can be negative if and only if
@@ -521,6 +524,10 @@ V. Kiss and Z. Vidny\'anszky, Unions of regular polygons with large perimeter-to
 \bibitem{Schneider}
 R. Schneider, \emph{Convex bodies: the Brunn-Minkowski theory}, second expanded edition, Encyclopedia of Mathematics and its
 Applications 151, Cambridge University Press, Cambridge, 2014.
+
+\bibitem{Stone}
+B. Stone, \emph{Regular polygon union perimeter-to-area ratio: two conjectures and local critical-point classification}, preprint,
+26 December 2026. \url{https://github.com/blakestone-x/math}, folder \path{Geometry/Kiss-Vidnyanszky-Regular-Polygon-Unions-Exact-Classification-20261226}.
 
 \end{thebibliography}
 
