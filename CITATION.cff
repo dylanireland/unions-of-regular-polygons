@@ -7,6 +7,7 @@ authors:
     given-names: Dylan
 version: 1.0.0
 date-released: 2026-12-24
+url: "https://hexagonmath.org/2612.11695"
 license: MIT
 abstract: >-
   Kiss and Vidnyanszky conjectured that for coprime k and n a shifted (k,n)-setup, a union of k regular n-gons with

@@ -8,6 +8,8 @@ in 1998 [1]. V. Kiss and Z. Vidnyánszky found such shapes in 2014, also for tri
 conjectures about a general construction and asked several questions. The paper in this repository,
 [paper.tex](paper.tex), proves both conjectures and answers two of the questions.
 
+The paper is on Hexagon: [hexagon:2612.11695](https://hexagonmath.org/2612.11695).
+
 ## The construction
 
 Take k regular polygons with n corners, side 1 and the same center, turned so that all their corners together are the
