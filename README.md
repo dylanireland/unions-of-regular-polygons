@@ -75,7 +75,8 @@ ratio above 4 and finds none.
   parallel copies of one regular polygon with n corners never give a larger ratio, for every n, also if some of them are
   turned by half of the angle 360/n.
 - Kiss and Vidnyánszky [2] found the first unions with a larger ratio: five squares and four triangles, with proofs, and four
-  squares and three triangles without proofs. The setups, the conjectures and the questions are theirs.
+  squares and three triangles without proofs. They also proved for five squares and four triangles that the perimeter does not
+  change. The setups, the conjectures and the questions are theirs.
 
 How the work was made is stated in the Acknowledgments of the paper.
 
