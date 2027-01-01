@@ -28,7 +28,8 @@ leaves the remainder 1 when it is divided by n. For squares (n = 4) this means k
   of n (rounded down) plus 2 are enough: 4 pentagons, 5 hexagons, 5 heptagons. For n = 5 and more this is less than n.
   Two are never enough, so for triangles the answer is 3. Whether three squares are enough is still open.
 - Fewer polygons than that never give a larger ratio as long as they are close enough to a common center, whatever
-  their rotations are.
+  their rotations are, provided that no two of them have the same rotation. How close they have to be depends on the
+  rotations.
 
 | Corners n | Polygons | Ratio of one polygon | Ratio of the shape |
 | --- | --- | --- | --- |
@@ -70,7 +71,9 @@ ratio above 4 and finds none.
 ## Earlier work
 
 - Keleti [1] proved that the ratio is bounded for unions of unit squares and asked whether 4 is the largest value. Gyenes [3,4]
-  improved the bound to about 5.55 and proved the bound 4 in several cases, among them two squares.
+  improved the bound to about 5.55 and proved the bound 4 in several cases, among them two squares. Gyenes also proved that
+  parallel copies of one regular polygon with n corners never give a larger ratio, for every n, also if some of them are
+  turned by half of the angle 360/n.
 - Kiss and Vidnyánszky [2] found the first unions with a larger ratio: five squares and four triangles, with proofs, and four
   squares and three triangles without proofs. The setups, the conjectures and the questions are theirs.
 
